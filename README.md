@@ -1,0 +1,1 @@
+Built a responsive personal portfolio webpage featuring my profile, technical skills, and project details, with a functional light and dark mode toggle. Tested the project modals, theme switching, and responsive layout across desktop and mobile screen sizes.
