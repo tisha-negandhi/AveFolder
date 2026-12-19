@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Tisha Negandhi | Software Engineer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f3f2ee;
+      --surface: #fffefa;
+      --ink: #242337;
+      --muted: #5e5d70;
+      --line: #dedde4;
+      --accent: #5b47b7;
+      --soft: #eeeafb;
+      --art: #ded8fa;
+      --shadow: 0 18px 55px #26203e12;
+      --focus: #5941c4;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #171722;
+      --surface: #222230;
+      --ink: #f3f0ff;
+      --muted: #bdbacf;
+      --line: #3c3b50;
+      --accent: #b8a8ff;
+      --soft: #34304c;
+      --art: #3b345e;
+      --shadow: 0 18px 55px #0004;
+      --focus: #c2b5ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      transition: background-color .2s, color .2s;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+    }
+
+    .shell {
+      width: min(1060px, calc(100% - 64px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: .9rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--surface);
+      font-weight: 800;
+      font-size: .8rem;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 9px 15px;
+      font-size: .85rem;
+      font-weight: 600;
+    }
+
+    .theme-toggle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .profile {
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 35% 1fr;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      animation: appear .45s ease-out both;
+    }
+
+    .art {
+      position: relative;
+      min-height: 395px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--art);
+    }
+
+    .art::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(var(--accent) 1px, transparent 1px);
+      background-size: 20px 20px;
+      opacity: .19;
+    }
+
+    .art svg {
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+      height: auto;
+    }
+
+    .profile-content {
+      padding: clamp(28px, 5vw, 62px);
+      align-self: center;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--accent);
+      font-size: .72rem;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: currentColor;
+    }
+
+    h1 {
+      margin: 14px 0 0;
+      font-size: clamp(2.35rem, 5vw, 4.1rem);
+      line-height: 1.08;
+      letter-spacing: -.065em;
+      font-weight: 760;
+    }
+
+    .role {
+      margin: 8px 0 18px;
+      color: var(--accent);
+      font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+      font-weight: 650;
+      letter-spacing: -.025em;
+    }
+
+    .intro {
+      margin: 0;
+      color: var(--muted);
+      max-width: 48ch;
+    }
+
+    .skills {
+      margin-top: 25px;
+    }
+
+    .skills h2 {
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin: 0 0 10px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .skill-list li {
+      background: var(--soft);
+      color: var(--accent);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: .85rem;
+      font-weight: 650;
+      transition: transform .18s;
+    }
+
+    .skill-list li:hover {
+      transform: translateY(-2px);
+    }
+
+    .projects {
+      margin: 24px 0 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 23px 28px;
+      cursor: pointer;
+      border-radius: 20px;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .section-title {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 730;
+      letter-spacing: -.035em;
+    }
+
+    .section-hint {
+      display: block;
+      color: var(--muted);
+      font-size: .88rem;
+      margin-top: 2px;
+    }
+
+    .chevron {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border-radius: 50%;
+      background: var(--soft);
+      color: var(--accent);
+    }
+
+    .chevron svg {
+      width: 19px;
+      height: 19px;
+      transition: transform .2s;
+    }
+
+    details[open] .chevron svg {
+      transform: rotate(180deg);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding: 0 28px 28px;
+    }
+
+    .project {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 19px;
+      transition: transform .18s, border-color .18s;
+    }
+
+    .project:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .project h3 {
+      margin: 0 0 5px;
+      font-size: 1.04rem;
+    }
+
+    .project-trigger {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+    }
+
+    .project-trigger::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+    }
+
+    .project-trigger:focus-visible {
+      outline: none;
+    }
+
+    .project-trigger:focus-visible::after {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .project p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .tag {
+      font-size: .75rem;
+      color: var(--accent);
+      font-weight: 650;
+    }
+
+    .project-dialog {
+      width: min(520px, calc(100% - 32px));
+      max-height: calc(100% - 32px);
+      overflow: auto;
+      margin: auto;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+
+    .project-dialog::backdrop {
+      background: #17172280;
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .dialog-header h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      line-height: 1.25;
+    }
+
+    .dialog-close {
+      flex: 0 0 auto;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--soft);
+      color: var(--ink);
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    .dialog-section {
+      margin-top: 18px;
+    }
+
+    .dialog-section h3 {
+      margin: 0 0 4px;
+      font-size: .95rem;
+      color: var(--accent);
+    }
+
+    .dialog-section p {
+      margin: 0;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .dialog-section p+p {
+      margin-top: 4px;
+    }
+
+    .dialog-section a {
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 0;
+      font-size: .8rem;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .shell {
+        width: min(620px, calc(100% - 36px));
+      }
+
+      .profile {
+        grid-template-columns: 1fr;
+      }
+
+      .art {
+        min-height: 190px;
+        max-height: 230px;
+      }
+
+      .art svg {
+        width: 210px;
+      }
+
+      .profile-content {
+        padding: 28px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .topbar {
+        padding: 18px 0;
+      }
+
+      .brand {
+        gap: 8px;
+        font-size: .8rem;
+      }
+
+      .theme-toggle {
+        padding: 8px 11px;
+      }
+
+      .profile-content {
+        padding: 23px;
+      }
+
+      summary {
+        padding: 19px;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+        padding: 0 19px 19px;
+      }
+
+      .project-dialog {
+        padding: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="mark" aria-hidden="true">TN</span><span>Personal Portfolio</span></div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+        <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
+        </svg>
+        <span>Dark mode</span>
+      </button>
+    </header>
+    <main>
+      <article class="profile" aria-labelledby="profile-name">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="var(--accent)" stroke-width="1.2" opacity=".42">
+              <circle cx="150" cy="150" r="119" />
+              <circle cx="150" cy="150" r="105" />
+              <ellipse cx="150" cy="150" rx="135" ry="59" transform="rotate(-36 150 150)" />
+              <ellipse cx="150" cy="150" rx="135" ry="59" transform="rotate(36 150 150)" />
+            </g>
+            <circle cx="150" cy="150" r="83" fill="var(--accent)" />
+            <circle cx="150" cy="150" r="75" fill="none" stroke="var(--surface)" stroke-opacity=".35" />
+            <text x="150" y="169" text-anchor="middle" fill="var(--surface)" font-family="system-ui, sans-serif"
+              font-weight="750" font-size="54" letter-spacing="-4">TN</text>
+            <g fill="var(--accent)">
+              <circle cx="49" cy="88" r="5" />
+              <circle cx="253" cy="203" r="6" />
+              <circle cx="150" cy="31" r="3" />
+            </g>
+          </svg>
+        </div>
+        <div class="profile-content">
+          <div class="eyebrow">Profile</div>
+          <h1 id="profile-name">Tisha Negandhi</h1>
+          <p class="role">Software Engineer</p>
+          <p class="intro">Software engineer with a focus on backend development, relational databases and JavaScript.
+          </p>
+          <section class="skills" aria-labelledby="skills-heading">
+            <h2 id="skills-heading">Technical skills</h2>
+            <ul class="skill-list">
+              <li>Java (Spring Boot)</li>
+              <li>Oracle SQL</li>
+              <li>JavaScript</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+      <details class="projects">
+        <summary>
+          <span><span class="section-title">Projects & Experience</span><span class="section-hint">Some of the solutions
+              I've helped build.</span></span>
+          <span class="chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6" />
+            </svg></span>
+        </summary>
+        <div class="project-grid">
+          <article class="project">
+            <h3>Trade Finance Workflow Platform</h3>
+            <p>Enterprise banking application involving Letters of Credit and Bank Guarantees.</p><span class="tag">Java
+              · Spring Boot · Oracle SQL · REST APIs</span>
+            <template class="project-extra">
+              <div class="contributions">
+                <p>
+                <ul>
+                  <li>Developed REST APIs for document management.</li>
+                  <li>Worked on LC drawing, booking, updates and liquidation workflows.</li>
+                  <li>Integrated database operations and external banking services.</li>
+                  <li>Supported deployments and production issue resolution.</li>
+                </ul>
+                </p>
+              </div>
+              <div class="links">
+              </div>
+            </template>
+          </article>
+          <article class="project">
+            <h3>Finalyze</h3>
+            <p>AI-powered financial document analysis using generative AI and RAG for document-based question answering.
+            </p><span class="tag">Python · Generative AI · RAG</span>
+            <template class="project-extra">
+              <div class="contributions">
+                <p><ul>
+                  <li>Worked on document processing and information extraction.</li>
+                  <li>Implemented retrieval augmented generation workflows.</li>
+                  <li>Explored contextual question answering over financial documents.</li>
+                </ul></p>
+              </div>
+              <div class="links">
+              </div>
+            </template>
+          </article>
+        </div>
+      </details>
+      <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+        <div class="dialog-header">
+          <h2 id="dialog-title"></h2>
+          <button class="dialog-close" type="button" aria-label="Close project details" autofocus>×</button>
+        </div>
+        <section class="dialog-section">
+          <h3>Project Overview</h3>
+          <p id="dialog-description"></p>
+        </section>
+        <section class="dialog-section">
+          <h3>My Contributions</h3>
+          <div id="dialog-contributions"></div>
+        </section>
+        <section class="dialog-section">
+          <h3>Tech Stack</h3>
+          <p id="dialog-stack"></p>
+        </section>
+        <section class="dialog-section">
+          <div id="dialog-link"></div>
+        </section>
+      </dialog>
+    </main>
+    <footer>© <span id="year"></span> Tisha Negandhi</footer>
+  </div>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      const moon = '<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/>';
+      const sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>';
+      function setTheme(theme) {
+        const dark = theme === 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        toggle.setAttribute('aria-pressed', String(dark));
+        icon.innerHTML = dark ? sun : moon;
+      }
+      let saved;
+      try {saved = localStorage.getItem('portfolio-theme');} catch (_) { /* Storage may be unavailable for local files. */}
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      setTheme(saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light');
+      toggle.addEventListener('click', () => {
+        const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        setTheme(theme);
+        try {localStorage.setItem('portfolio-theme', theme);} catch (_) { /* The toggle still works without storage. */}
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+      const dialog = document.getElementById('project-dialog');
+      let opener;
+      document.querySelectorAll('.project').forEach((project) => {
+        const heading = project.querySelector('h3');
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'project-trigger';
+        trigger.textContent = heading.textContent;
+        trigger.setAttribute('aria-haspopup', 'dialog');
+        heading.replaceChildren(trigger);
+        trigger.addEventListener('click', () => {
+          opener = trigger;
+          document.getElementById('dialog-title').textContent = trigger.textContent;
+          document.getElementById('dialog-description').textContent = project.querySelector('p').textContent;
+          document.getElementById('dialog-stack').textContent = project.querySelector('.tag').textContent;
+          const extra = project.querySelector('.project-extra').content;
+          document.getElementById('dialog-contributions').replaceChildren(extra.querySelector('.contributions').cloneNode(true));
+          document.getElementById('dialog-link').replaceChildren(extra.querySelector('.links').cloneNode(true));
+          dialog.showModal();
+        });
+      });
+      dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (event) => {
+        if (event.target !== dialog) return;
+        const bounds = dialog.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+      });
+      dialog.addEventListener('close', () => {if (opener) opener.focus();});
+    })();
+  </script>
+</body>
+
+</html>
